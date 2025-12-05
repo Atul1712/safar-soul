@@ -1,0 +1,255 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here.
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 175 65% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 175 65% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 175 65% 20%;
+
+    /* Main brand orange #e07c39 */
+    --primary: 25 73% 56%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Teal secondary color #20857b */
+    --secondary: 175 61% 32%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 25 73% 56%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 25 73% 56%;
+
+    --radius: 0.5rem;
+
+    /* Dark footer with teal */
+    --footer-bg: 175 65% 15%;
+    --footer-foreground: 0 0% 100%;
+
+    /* Gradients with brand colors */
+    --gradient-primary: linear-gradient(135deg, hsl(25 73% 56%), hsl(25 73% 66%));
+    --gradient-secondary: linear-gradient(135deg, hsl(175 61% 32%), hsl(175 61% 42%));
+    --gradient-overlay: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.5));
+
+    /* Shadows with orange accent */
+    --shadow-soft: 0 2px 20px rgba(224, 124, 57, 0.1);
+    --shadow-hover: 0 8px 30px rgba(224, 124, 57, 0.2);
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 175 65% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 175 65% 8%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 175 65% 8%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 25 73% 56%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 175 61% 32%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 175 40% 15%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 25 73% 56%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 175 40% 20%;
+    --input: 175 40% 20%;
+    --ring: 25 73% 56%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
+  }
+
+  /* Prose styles for blog content */
+  .prose {
+    @apply text-foreground max-w-none;
+  }
+
+  .prose h1 {
+    @apply text-4xl font-bold text-foreground mt-12 mb-6 leading-tight;
+  }
+
+  .prose h2 {
+    @apply text-3xl font-bold text-foreground mt-10 mb-5 leading-snug;
+  }
+
+  .prose h3 {
+    @apply text-2xl font-bold text-foreground mt-8 mb-4 leading-snug;
+  }
+
+  .prose h4 {
+    @apply text-xl font-semibold text-foreground mt-6 mb-3;
+  }
+
+  .prose h5 {
+    @apply text-lg font-semibold text-foreground mt-4 mb-2;
+  }
+
+  .prose h6 {
+    @apply text-base font-semibold text-foreground mt-4 mb-2;
+  }
+
+  .prose p {
+    @apply text-lg text-muted-foreground leading-relaxed mb-6;
+  }
+
+  .prose ul, .prose ol {
+    @apply ml-6 mb-6 space-y-3;
+  }
+
+  .prose li {
+    @apply text-lg text-muted-foreground leading-relaxed;
+  }
+
+  .prose ul li {
+    @apply list-disc;
+  }
+
+  .prose ol li {
+    @apply list-decimal;
+  }
+
+  .prose strong, .prose b {
+    @apply font-semibold text-foreground;
+  }
+
+  .prose em, .prose i {
+    @apply italic;
+  }
+
+  .prose a {
+    @apply text-primary hover:text-primary/80 underline underline-offset-4 transition-colors;
+  }
+
+  .prose blockquote {
+    @apply border-l-4 border-l-primary pl-6 py-2 my-6 italic text-foreground/90 bg-muted/30;
+  }
+
+  .prose code {
+    @apply bg-muted px-2 py-1 rounded text-sm font-mono text-foreground;
+  }
+
+  .prose pre {
+    @apply bg-muted p-4 rounded-lg overflow-x-auto mb-6;
+  }
+
+  .prose pre code {
+    @apply bg-transparent p-0;
+  }
+
+  .prose img {
+    @apply rounded-lg my-8 w-full;
+  }
+
+  .prose hr {
+    border-color: hsl(var(--border));
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .prose table {
+    @apply w-full border-collapse my-6;
+  }
+
+  .prose th {
+    @apply bg-muted text-foreground font-semibold p-3 text-left border;
+    border-color: hsl(var(--border));
+  }
+
+  .prose td {
+    @apply p-3 border text-muted-foreground;
+    border-color: hsl(var(--border));
+  }
+
+  @keyframes fly {
+    0%, 100% {
+      transform: translateX(-10px) translateY(0px) rotate(-5deg);
+    }
+    50% {
+      transform: translateX(10px) translateY(-10px) rotate(5deg);
+    }
+  }
+
+  .animate-fly {
+    animation: fly 2s ease-in-out infinite;
+  }
+}
+
+/* Additional styling for landing page elements */
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
